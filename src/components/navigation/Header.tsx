@@ -10,9 +10,19 @@ const navLinks = [
   { label: "Academic", href: "/academic" },
 ];
 
-export default function Header() {
+interface HeaderProps {
+  onAuthClick?: (mode: "login" | "signup") => void;
+}
+
+export default function Header({ onAuthClick }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const isLoggedIn = false;
+
+  const handleAuth = (mode: "login" | "signup") => {
+    if (onAuthClick) {
+      onAuthClick(mode);
+    }
+  };
 
   return (
     <header className="fixed top-0 left-0 w-full bg-primary h-14 flex items-center justify-between px-6 z-50 md:px-6 px-4">
@@ -40,12 +50,20 @@ export default function Header() {
             Profile
           </Link>
         ) : (
-          <Link
-            href="/login"
-            className="border border-white/30 text-white rounded-full px-4 py-1.5 text-sm hover:bg-white/10 transition"
-          >
-            Log In
-          </Link>
+          <>
+            <button
+              onClick={() => handleAuth("login")}
+              className="border border-white/30 text-white rounded-full px-4 py-1.5 text-sm hover:bg-white/10 transition bg-transparent cursor-pointer"
+            >
+              Log In
+            </button>
+            <button
+              onClick={() => handleAuth("signup")}
+              className="bg-white/20 text-white rounded-full px-4 py-1.5 text-sm hover:bg-white/40 transition cursor-pointer"
+            >
+              Sign Up
+            </button>
+          </>
         )}
       </nav>
 
@@ -59,12 +77,20 @@ export default function Header() {
             Profile
           </Link>
         ) : (
-          <Link
-            href="/login"
-            className="border border-white/30 text-white rounded-full px-3 py-1 text-sm hover:bg-white/10 transition"
-          >
-            Log In
-          </Link>
+          <>
+            <button
+              onClick={() => handleAuth("login")}
+              className="border border-white/30 text-white rounded-full px-3 py-1 text-sm hover:bg-white/10 transition bg-transparent cursor-pointer"
+            >
+              Log In
+            </button>
+            <button
+              onClick={() => handleAuth("signup")}
+              className="bg-white/20 text-white rounded-full px-3 py-1 text-sm hover:bg-white/40 transition cursor-pointer"
+            >
+              Sign Up
+            </button>
+          </>
         )}
         <button
           onClick={() => setMobileOpen((prev) => !prev)}
