@@ -1,87 +1,44 @@
-# Active Context: Next.js Starter Template
+# Context — Current State
 
-## Current State
+## Project: BizMatch (session: 2026-05-19)
 
-**Template Status**: ✅ Ready for development
+BizMatch is a 15–20 question web quiz generating 3 personalized business ideas
+for first-time entrepreneurs (ages 16–25).
 
-The template is a clean Next.js 16 starter with TypeScript and Tailwind CSS 4. It's ready for AI-assisted expansion to build any type of application.
+## What Was Built This Session
 
-## Recently Completed
+| Area | What |
+|------|------|
+| Design | Tailwind v4 `@theme` custom colors — matte blue `#435B77`, yellow-accent `#D4A746`, beige `#F7F1E8` |
+| Home | `src/app/page.tsx` — tool-bubble nav, auth buttons, hero, 4-card grid |
+| Auth | `src/app/auth/signup/page.tsx` — create account + info-entry modal |
+| Quiz | `src/app/bizmatch/[id]/page.tsx` — 14 Q branching, localStorage, AI delay |
+| Results | `src/app/bizmatch/results/page.tsx` — 3 ideas, reset/custom CTAs |
+| Quiz data | `src/lib/bizmatch-data.ts` — question defs, state machine, mock AI |
+| UI components | Button, ProgressBar, Header (navigation) |
+| Placeholders | internships, jobs, academic pages |
+| Git | Committed `dc79132`, pushed to remote |
+| Build | `next build` passes — 10 routes (0 static + 1 dynamic) |
+| Lint | Zero errors, zero warnings |
+| Typecheck | Zero errors |
 
-- [x] Base Next.js 16 setup with App Router
-- [x] TypeScript configuration with strict mode
-- [x] Tailwind CSS 4 integration
-- [x] ESLint configuration
-- [x] Memory bank documentation
-- [x] Recipe system for common features
+## Routes
 
-## Current Structure
+| Route | Type | Notes |
+|-------|------|-------|
+| `/` | Static | Home |
+| `/bizmatch` | Static | Entry |
+| `/bizmatch/[id]` | **Dynamic** | Question page, client-side route |
+| `/bizmatch/results` | Static | Results |
+| `/auth/signup` | Static | Signup + modal |
+| `/internships` | Static | Placeholder |
+| `/jobs` | Static | Placeholder |
+| `/academic` | Static | Placeholder |
 
-| File/Directory | Purpose | Status |
-|----------------|---------|--------|
-| `src/app/page.tsx` | Home page | ✅ Ready |
-| `src/app/layout.tsx` | Root layout | ✅ Ready |
-| `src/app/globals.css` | Global styles | ✅ Ready |
-| `.kilocode/` | AI context & recipes | ✅ Ready |
+## Key Technical Decisions
 
-## Current Focus
-
-The template is ready. Next steps depend on user requirements:
-
-1. What type of application to build
-2. What features are needed
-3. Design/branding preferences
-
-## Quick Start Guide
-
-### To add a new page:
-
-Create a file at `src/app/[route]/page.tsx`:
-```tsx
-export default function NewPage() {
-  return <div>New page content</div>;
-}
-```
-
-### To add components:
-
-Create `src/components/` directory and add components:
-```tsx
-// src/components/ui/Button.tsx
-export function Button({ children }: { children: React.ReactNode }) {
-  return <button className="px-4 py-2 bg-blue-600 text-white rounded">{children}</button>;
-}
-```
-
-### To add a database:
-
-Follow `.kilocode/recipes/add-database.md`
-
-### To add API routes:
-
-Create `src/app/api/[route]/route.ts`:
-```tsx
-import { NextResponse } from "next/server";
-
-export async function GET() {
-  return NextResponse.json({ message: "Hello" });
-}
-```
-
-## Available Recipes
-
-| Recipe | File | Use Case |
-|--------|------|----------|
-| Add Database | `.kilocode/recipes/add-database.md` | Data persistence with Drizzle + SQLite |
-
-## Pending Improvements
-
-- [ ] Add more recipes (auth, email, etc.)
-- [ ] Add example components
-- [ ] Add testing setup recipe
-
-## Session History
-
-| Date | Changes |
-|------|---------|
-| Initial | Template created with base setup |
+- **Client-side routing**: `[id]` uses `useState` + `window.location.pathname` for id extraction
+- **localStorage**: `bizmatchAnswers` key persists quiz state across refreshes
+- **Mock AI**: `generateMockIdeas()` reads answers and crafts adaptive idea titles/descriptions
+- **Build**: `next build` passes with `bun run build` (Next.js 16 + Turbopack)
+- **Worktree note**: directive not used in this session
