@@ -13,8 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Next.js Template",
-  description: "A minimal Next.js starter template",
+  title: "BizMatch — Find Your Business Idea",
+  description:
+    "A personalized quiz that matches you to your next business idea. Quick, conversational, and made for first-time entrepreneurs.",
 };
 
 export default function RootLayout({
