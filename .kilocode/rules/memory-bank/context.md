@@ -42,3 +42,20 @@ for first-time entrepreneurs (ages 16–25).
 - **Mock AI**: `generateMockIdeas()` reads answers and crafts adaptive idea titles/descriptions
 - **Build**: `next build` passes with `bun run build` (Next.js 16 + Turbopack)
 - **Worktree note**: directive not used in this session
+
+
+## Change — Optional Auth (commit 71a5d54, 2026-05-19)
+
+Auth is now entirely optional. The home page (`/`) is always the default
+landing; no page redirects to a sign-up or login view.
+
+| File | Change |
+|------|--------|
+| `src/app/page.tsx` | Rewrote: BizMatch primary CTA shown first; auth opens inline modal (not a separate route) |
+| `src/components/navigation/Header.tsx` | Added optional `onAuthClick?: (mode) => void` prop; Log In / Sign Up buttons fire the callback instead of a hard link |
+| `src/app/auth/signup/page.tsx` | Standalone page: login step → optional profile step; every step offers Skip / Continue without account → `/` |
+
+Users who skip auth land back on `/` and can freely complete BizMatch,
+browse internships, jobs, and academic placeholders without creating an
+account. Authenticated users still get to `/auth/signup` for full profile
+setup (resume upload or manual entry).
